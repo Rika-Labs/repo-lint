@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep acronyms together in file name suggestions, e.g. `XMLParser.ts` becomes
+  `xml-parser.ts`, `xml_parser.ts` or `xmlParser.ts` for the corresponding style.
+
 ## [2.3.0] - 2026-08-24
 
 ### Added

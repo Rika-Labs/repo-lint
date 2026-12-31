@@ -73,6 +73,21 @@ describe("suggestCase", () => {
     expect(suggestCase("MyComponent.ts", "snake")).toBe("my_component.ts");
   });
 
+  test("keeps an acronym together before the next word", () => {
+    expect(suggestCase("XMLParser.ts", "kebab")).toBe("xml-parser.ts");
+    expect(suggestCase("HTMLElement", "snake")).toBe("html_element");
+    expect(suggestCase("parseHTTPResponse.ts", "kebab")).toBe("parse-http-response.ts");
+    expect(suggestCase("parseHTTPResponse.ts", "snake")).toBe("parse_http_response.ts");
+    expect(suggestCase("getURL.ts", "kebab")).toBe("get-url.ts");
+  });
+
+  test("lowercases the initial acronym in camelCase suggestions", () => {
+    expect(suggestCase("XMLParser.ts", "camel")).toBe("xmlParser.ts");
+    expect(suggestCase("URL.ts", "camel")).toBe("url.ts");
+    expect(suggestCase("HTTP-client.ts", "camel")).toBe("httpClient.ts");
+    expect(suggestCase("XMLParser.ts", "pascal")).toBe("XMLParser.ts");
+  });
+
   test("suggests camelCase", () => {
     expect(suggestCase("my-component.ts", "camel")).toBe("myComponent.ts");
   });
