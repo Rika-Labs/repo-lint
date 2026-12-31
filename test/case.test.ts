@@ -88,6 +88,13 @@ describe("suggestCase", () => {
     expect(suggestCase("XMLParser.ts", "pascal")).toBe("XMLParser.ts");
   });
 
+  test("preserves explicit word boundaries after an initial acronym", () => {
+    expect(suggestCase("X-API.ts", "camel")).toBe("xAPI.ts");
+    expect(suggestCase("A-B.ts", "camel")).toBe("aB.ts");
+    expect(suggestCase("XML_HTTP.ts", "camel")).toBe("xmlHTTP.ts");
+    expect(suggestCase("X_api.ts", "camel")).toBe("xApi.ts");
+  });
+
   test("suggests camelCase", () => {
     expect(suggestCase("my-component.ts", "camel")).toBe("myComponent.ts");
   });

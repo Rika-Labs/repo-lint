@@ -64,8 +64,9 @@ const toCamel = (name: string): string => {
   const base = name.replace(/\.[^.]+$/, "");
   const ext = name.slice(base.length);
   const camel = base
+    .replace(/^[A-Z]+(?=[A-Z][a-z]|[\d_-]|$)/, (initial) => initial.toLowerCase())
     .replace(/[-_](.)/g, (_, c: string) => c.toUpperCase())
-    .replace(/^[A-Z]+(?=[A-Z][a-z]|\d|$)|^./, (initial) => initial.toLowerCase());
+    .replace(/^[A-Z]/, (initial) => initial.toLowerCase());
   return camel + ext;
 };
 
