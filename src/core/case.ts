@@ -35,10 +35,14 @@ export const validateCase = (name: string, style: CaseStyle): boolean => {
   }
 };
 
+// Split the last capital off a run when it starts the next word (XML|Parser).
+const ACRONYM_BOUNDARY = /([A-Z])(?=[A-Z][a-z])/g;
+
 const toKebab = (name: string): string => {
   const base = name.replace(/\.[^.]+$/, "");
   const ext = name.slice(base.length);
   const kebab = base
+    .replace(ACRONYM_BOUNDARY, "$1-")
     .replace(/([a-z])([A-Z])/g, "$1-$2")
     .replace(/_/g, "-")
     .toLowerCase();
@@ -49,6 +53,7 @@ const toSnake = (name: string): string => {
   const base = name.replace(/\.[^.]+$/, "");
   const ext = name.slice(base.length);
   const snake = base
+    .replace(ACRONYM_BOUNDARY, "$1_")
     .replace(/([a-z])([A-Z])/g, "$1_$2")
     .replace(/-/g, "_")
     .toLowerCase();
@@ -59,8 +64,9 @@ const toCamel = (name: string): string => {
   const base = name.replace(/\.[^.]+$/, "");
   const ext = name.slice(base.length);
   const camel = base
+    .replace(/^[A-Z]+(?=[A-Z][a-z]|[\d_-]|$)/, (initial) => initial.toLowerCase())
     .replace(/[-_](.)/g, (_, c: string) => c.toUpperCase())
-    .replace(/^(.)/, (c) => c.toLowerCase());
+    .replace(/^[A-Z]/, (initial) => initial.toLowerCase());
   return camel + ext;
 };
 
